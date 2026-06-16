@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TipCalculator.CustomTipPage"
+             Title="Расширенный калькулятор">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Frame
+                CornerRadius="20"
+                Padding="20"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Сумма счёта"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="billInput"
+                           Placeholder="Введите сумму"
+                           Keyboard="Numeric"/>
+
+                    <Label Text="Налог (%)"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="taxInput"
+                           Placeholder="Введите налог"
+                           Keyboard="Numeric"/>
+
+                    <Label Text="Чаевые"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="tipOutput"
+                           Text="0,00"
+                           FontSize="22"/>
+
+                    <Label Text="Итого"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="totalOutput"
+                           Text="0,00"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentGreen}"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <Label Text="Процент чаевых"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="tipPercent"
+                   Text="15%"
+                   HorizontalOptions="Center"/>
+
+            <Slider x:Name="tipPercentSlider"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="15"/>
+
+            <Grid ColumnDefinitions="*,*">
+
+                <Button Text="Стандартные 15%"
+                        Grid.Column="0"
+                        Clicked="OnNormalTip"/>
+
+                <Button Text="Щедрые 20%"
+                        Grid.Column="1"
+                        Clicked="OnGenerousTip"/>
+
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*">
+
+                <Button x:Name="roundDown"
+                        Text="Округлить вниз"
+                        Grid.Column="0"/>
+
+                <Button x:Name="roundUp"
+                        Text="Округлить вверх"
+                        Grid.Column="1"/>
+
+            </Grid>
+
+            <Label Text="История расчётов"
+                   FontAttributes="Bold"
+                   FontSize="18"/>
+
+            <CollectionView x:Name="historyList"
+                            HeightRequest="200">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

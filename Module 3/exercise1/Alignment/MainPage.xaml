@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Alignment"
+             x:Class="Alignment.MainPage">
+
+    <Grid Padding="20"
+          RowSpacing="10"
+          RowDefinitions="50,50,*">
+
+        <HorizontalStackLayout Grid.Row="0"
+                               Spacing="10">
+
+            <Label Text="Горизонтальное выравнивание"
+                   VerticalOptions="Center" 
+                   BackgroundColor="Aqua"/>
+
+            <Button Text="Слева"
+                    Clicked="OnHorizontalStartClicked" 
+                    BackgroundColor="Magenta"/>
+
+            <Button Text="По центру"
+                    Clicked="OnHorizontalCenterClicked" 
+                    BackgroundColor="Red"/>
+
+            <Button Text="Справа"
+                    Clicked="OnHorizontalEndClicked" 
+                    BackgroundColor="DarkRed"/>
+
+            <Button Text="Растянуть"
+                    Clicked="OnHorizontalFillClicked" 
+                    BackgroundColor="Purple"/>
+
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="10">
+
+            <Label Text="Вертикальное выравнивание"
+                   VerticalOptions="Center" 
+                   BackgroundColor="Purple"
+                   FontSize="52"/>
+
+            <Button Text="Сверху"
+                    Clicked="OnVerticalStartClicked" 
+                    BackgroundColor="DarkCyan"
+                    FontSize="42"/>
+
+            <Button Text="По центру"
+                    Clicked="OnVerticalCenterClicked"
+                    BackgroundColor="Green"
+                    FontSize="32"/>
+
+            <Button Text="Снизу"
+                    Clicked="OnVerticalEndClicked" 
+                    BackgroundColor="Black"
+                    FontSize="22"/>
+
+            <Button Text="Растянуть"
+                    Clicked="OnVerticalFillClicked" 
+                    BackgroundColor="Magenta"
+                    FontSize="12"/>
+
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="2"
+               x:Name="target"
+               FontSize="25"
+               BackgroundColor="Gold"
+               Text="Привет, удали тикток"/>
+
+    </Grid>
+
+</ContentPage>

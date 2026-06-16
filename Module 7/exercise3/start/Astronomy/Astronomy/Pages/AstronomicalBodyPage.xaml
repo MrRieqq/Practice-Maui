@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Astronomy.Pages.AstronomicalBodyPage"
+             Title="Данные объекта">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="textColor">White</Color>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource textColor}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IconOverride="comet.png"/>
+    </Shell.BackButtonBehavior>
+
+    <Grid RowSpacing="10" ColumnSpacing="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Image Aspect="AspectFill"
+               Source="starfield.png"/>
+
+        <BoxView Color="#80000000"
+                 Grid.RowSpan="7"
+                 Grid.ColumnSpan="2"/>
+        <Frame
+            Grid.Row="2"
+            Grid.RowSpan="4"
+            Grid.ColumnSpan="2"
+            Margin="15"
+            CornerRadius="20"
+            BackgroundColor="#55000000">
+
+        <VerticalStackLayout Spacing="10">
+        <Label x:Name="lblIcon" FontSize="96" Grid.Row="0" Grid.ColumnSpan="2" HorizontalOptions="Center" />
+        <Label x:Name="lblName" FontSize="Medium" FontAttributes="Bold" Grid.Row="1" Grid.ColumnSpan="2" HorizontalOptions="Center" />
+
+        <Label FontSize="Medium" FontAttributes="Bold" Grid.Row="2" HorizontalOptions="End" Text="Масса:" />
+        <Label FontSize="Medium" FontAttributes="Bold" Grid.Row="3" HorizontalOptions="End" Text="Окружность:" />
+        <Label FontSize="Medium" FontAttributes="Bold" Grid.Row="4" HorizontalOptions="End" Text="Возраст:" />
+        <Label Text="Диаметр:"/>
+        <Label x:Name="lblDiameter"/>
+        <Label x:Name="lblMass" FontSize="Medium" Grid.Row="2" Grid.Column="1" />
+        <Label x:Name="lblCircumference" FontSize="Medium" Grid.Row="3" Grid.Column="1" />
+        <Label x:Name="lblAge" FontSize="Medium" Grid.Row="4" Grid.Column="1" />
+        <Button
+            Text="Интересный факт"
+            Clicked="OnFactClicked"/>
+        </VerticalStackLayout>
+
+        </Frame>
+    </Grid>
+    
+</ContentPage>

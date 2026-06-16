@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Astronomy.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Astronomy.Pages">
+
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="100" BackgroundColor="DarkSlateBlue">
+            <Image Source="moon.png"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+    
+    <FlyoutItem Title="Астрономия" Icon="moon.png">
+        <ShellContent Title="Фазы Луны" Icon="moon.png"
+                ContentTemplate="{DataTemplate local:MoonPhasePage}" />
+        <ShellContent Title="Солнце" Icon="sun.png"
+            ContentTemplate="{DataTemplate local:SunrisePage}" />
+        <ShellContent Title="Небесные тела" Icon="comet.png"
+            ContentTemplate="{DataTemplate local:AstronomicalBodiesPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="О программе" Icon="question.png">
+        <ShellContent
+            ContentTemplate="{DataTemplate local:AboutPage}"/>
+    </FlyoutItem>
+
+</Shell>

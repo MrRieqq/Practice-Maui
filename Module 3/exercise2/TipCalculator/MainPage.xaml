@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TipCalculator"
+             x:Class="TipCalculator.MainPage">
+
+    <VerticalStackLayout Padding="40" Spacing="10">
+        <Label Text="Калькулятор чаевых"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/> 
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Сумма счета" WidthRequest="100" VerticalOptions="Center" />
+            <Entry x:Name="billInput" Placeholder="Введите сумму" Keyboard="Numeric" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Margin="0,20,0,0" Spacing="10">
+            <Label Text="Чаевые"  WidthRequest="100" />
+            <Label x:Name="tipOutput" Text="0.00" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Итого" WidthRequest="100"/>
+            <Label x:Name="totalOutput" Text="0.00" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout VerticalOptions="End" Spacing="10">
+            <Label Text="Процент чаевых" WidthRequest="100"/>
+            <Label x:Name="tipPercent" Text="15%" />
+        </HorizontalStackLayout>
+
+        <Slider x:Name="tipPercentSlider" Minimum="0" Maximum="100" Value="15" />
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Количество гостей" WidthRequest="150"/>
+            <Entry x:Name="peopleInput"
+                   Text="1"
+                   Keyboard="Numeric"
+                   WidthRequest="100"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="На человека" WidthRequest="150"/>
+            <Label x:Name="perPersonOutput" Text="0.00"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Margin="0,20,0,0" Spacing="10">
+            <Button Text="15%" Clicked="OnNormalTip" WidthRequest="150" HorizontalOptions="Center"/>
+            <Button Text="20%" Clicked="OnGenerousTip"  WidthRequest="150" HorizontalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Margin="0,20,0,0" Spacing="10">
+            <Button x:Name="roundDown" Text="Округлить вниз" WidthRequest="150" HorizontalOptions="Center"/>
+            <Button x:Name="roundUp"   Text="Округлить вверх" WidthRequest="150" HorizontalOptions="Center"/>
+        </HorizontalStackLayout>
+        <Button Text="Сбросить"
+                Clicked="OnReset"
+                Margin="0,15,0,0"/>
+    </VerticalStackLayout>
+
+</ContentPage>

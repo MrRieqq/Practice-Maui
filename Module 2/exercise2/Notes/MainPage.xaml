@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:notes="clr-namespace:Notes"
+             x:Class="Notes.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Мои заметки"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{x:Static Member=notes:SharedResources.FontColor}" />
+
+            <Frame CornerRadius="20"
+                   Padding="15"
+                   BackgroundColor="{x:Static Member=notes:SharedResources.CardColor}"
+                   HasShadow="True">
+
+                <Editor x:Name="editor"
+                        Placeholder="Введите текст заметки"
+                        HeightRequest="350"
+                        TextChanged="Editor_TextChanged"
+                        TextColor="{x:Static Member=notes:SharedResources.FontColor}" />
+            </Frame>
+
+            <Label x:Name="charCounter"
+                   Text="Символов: 0"
+                   FontSize="14"/>
+
+            <Label x:Name="saveDateLabel"
+                   Text="Последнее сохранение: нет"
+                   FontSize="14"
+                   TextColor="Black"/>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="10">
+
+                <Button Grid.Column="0"
+                        Text="Сохранить"
+                        Clicked="OnSaveButtonClicked"
+                        BackgroundColor="{x:Static Member=notes:SharedResources.PrimaryColor}"
+                        TextColor="White"/>
+
+                <Button Grid.Column="1"
+                        Text="Очистить"
+                        Clicked="OnClearButtonClicked"
+                        BackgroundColor="Purple"
+                        TextColor="White"/>
+
+                <Button Grid.Column="2"
+                        Text="Удалить"
+                        Clicked="OnDeleteButtonClicked"
+                        BackgroundColor="Black"
+                        TextColor="White"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:People.Models"
+    x:Class="People.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label
+                Text="Справочник людей"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+            <Entry
+                x:Name="newPerson"
+                Placeholder="Введите имя"/>
+
+            <Button
+                Text="Добавить человека"
+                CornerRadius="10"
+                Clicked="OnNewButtonClicked"/>
+
+            <SearchBar
+                x:Name="searchBar"
+                Placeholder="Поиск..."
+                TextChanged="OnSearchTextChanged"/>
+
+            <Button
+                Text="Показать всех"
+                CornerRadius="10"
+                Clicked="OnGetButtonClicked"/>
+
+            <Label
+                x:Name="statusMessage"
+                TextColor="Green"/>
+
+            <CollectionView x:Name="peopleList">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Person">
+
+                        <Frame
+                            Margin="0,5"
+                            Padding="10"
+                            CornerRadius="12">
+
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                                <VerticalStackLayout>
+
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        FontSize="18"/>
+
+                                    <Label
+                                        Text="{Binding CreatedDate}"
+                                        FontSize="12"/>
+                                </VerticalStackLayout>
+
+                                <Button
+                                    Grid.Column="2"
+                                    Text="Удалить"
+                                    Clicked="OnDeleteClicked"
+                                    CommandParameter="{Binding Id}"/>
+
+                            </Grid>
+
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

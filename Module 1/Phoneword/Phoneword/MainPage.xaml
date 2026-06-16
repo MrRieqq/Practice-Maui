@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Phoneword.MainPage">
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="15">
+
+        <Label
+            Text="Телефонный преобразователь"
+            FontSize="22"
+            FontAttributes="Bold"/>
+
+        <Entry
+        x:Name="PhoneNumberText"
+        Placeholder="Введите номер"
+        Text="1-555-NETMAUI"
+        TextChanged="PhoneNumberText_TextChanged"/>
+
+        <Label x:Name="CountLabel"
+           Text="Символов: 0"/>
+
+        <Button x:Name="TranslateButton"
+            Text="Преобразовать"
+            Clicked="OnTranslate"
+            BackgroundColor="Purple"/>
+
+        <Button x:Name="CallButton"
+            Text="Позвонить"
+            IsEnabled="False"
+            Clicked="OnCall"
+            BackgroundColor="Crimson"/>
+
+        <Label Text="История переводов:"
+           FontAttributes="Bold"/>
+
+        <Label x:Name="HistoryLabel"
+           Text="Пока пусто"/>
+    </VerticalStackLayout>
+
+</ContentPage>

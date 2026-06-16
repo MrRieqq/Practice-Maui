@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cvt="clr-namespace:WeatherClient.Converters"
+             x:Class="WeatherClient.MainPage">
+    <ContentPage.Resources>
+        <cvt:WeatherConditionToImageConverter x:Key="WeatherConditionToImageConverter" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" Margin="5">
+        <VerticalStackLayout>
+            <Label Text="Прогноз погоды" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Введите почтовый индекс и нажмите «Обновить», чтобы получить актуальный прогноз погоды." />
+            <BoxView BackgroundColor="#4A90E2" HeightRequest="3" Margin="2,10" />
+            <HorizontalStackLayout>
+                <Label Text="Почтовый индекс:" VerticalOptions="Center" Margin="0,0,20,0" />
+                <Frame CornerRadius="10" Padding="5" WidthRequest="140" >
+                <Entry x:Name="txtPostalCode" Placeholder="Введите индекс" Margin="5,5,5,5" FontSize="11" HeightRequest="25" WidthRequest="120"/>
+                </Frame>
+                <Button x:Name="btnRefresh" Text="Обновить" BackgroundColor="#4A90E2" TextColor="White" Clicked="btnRefresh_Clicked" Margin="5,5,5,5" WidthRequest="120" HeightRequest="25"/>
+                <Button Text="Очистить" Clicked="btnClear_Clicked" Margin="5,5,5,5" HeightRequest="25"/>
+                <ActivityIndicator x:Name="actIsBusy" Margin="5,0,0,0" />
+            </HorizontalStackLayout>
+            <BoxView BackgroundColor="#4A90E2" HeightRequest="3" Margin="2,10" />
+            <Grid Grid.Row="2" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="Auto, Auto" Margin="0,5,0,0">
+                <Label Grid.Row="0" Grid.Column="0" Text="Погода" VerticalOptions="Center" />
+                <Image Grid.Row="0" Grid.Column="1" HeightRequest="25" WidthRequest="25" Source="{Binding Condition, Converter={StaticResource WeatherConditionToImageConverter}}" HorizontalOptions="Start" />
+                <Label Grid.Row="1" Grid.Column="0" Text="Температура" Margin="0,0,20,0" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Temperature}" />
+                <Label Grid.Row="2" Grid.Column="0" Text="Влажность" Margin="0,0,20,0" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Humidity}" />
+                <Label Grid.Row="3" Grid.Column="0" Text="Осадки" Margin="0,0,20,0" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Precipitation}" />
+                <Label Grid.Row="4" Grid.Column="0" Text="Ветер" Margin="0,0,20,0" />
+                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Wind}" />
+                <Label Grid.Row="5" Grid.Column="0" Text="Обновлено" />
+                <Label Grid.Row="5" Grid.Column="1" Text="{Binding UpdatedAt, StringFormat='{0:HH:mm:ss}'}" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
